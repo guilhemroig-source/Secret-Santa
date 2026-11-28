@@ -70,7 +70,10 @@
       e: ev.name, g: personName(ev, giverId), r: personName(ev, ev.result[giverId]),
       d: ev.date || "", b: ev.budget || "", m: ev.message || "",
     });
-    return location.href.split("#")[0] + "#r/" + token;
+    // Le prénom (visible) sert à personnaliser l'aperçu du lien ; le résultat reste après le #.
+    const q = new URLSearchParams({ pour: personName(ev, giverId) });
+    if (ev.name) q.set("ss", ev.name);
+    return location.href.split(/[?#]/)[0] + "?" + q.toString().replace(/\+/g, "%20") + "#r/" + token;
   }
   function inviteText(ev, giverId) {
     return `🎅 Salut ${personName(ev, giverId)} ! Le tirage du Secret Santa « ${ev.name} » a eu lieu. ` +
