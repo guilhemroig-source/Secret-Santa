@@ -47,7 +47,18 @@ h2 { font-size: 1.2rem; }
 }
 .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; }
 
-main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; position: relative; z-index: 1; }
+body { display: flex; flex-direction: column; }
+.site-footer {
+  position: relative; z-index: 1;
+  margin-top: auto;
+  text-align: center;
+  padding: 18px 16px 22px;
+  font-size: .82rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.site-footer strong { color: var(--text); }
+main { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; position: relative; z-index: 1; }
 
 .card {
   background: var(--card);
