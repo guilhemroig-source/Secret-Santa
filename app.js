@@ -59,25 +59,31 @@
   }
   function decodeToken(tok) {
     try {
-      const b64 = tok.replace(/-/g, "+").replace(/_/g, "/");
+      // Tolérant aux caractères ajoutés par les messageries (espaces, retours à la ligne…)
+      let clean = tok;
+      try { clean = decodeURIComponent(tok); } catch (e) {}
+      clean = clean.replace(/[^A-Za-z0-9_-]/g, "");
+      const b64 = clean.replace(/-/g, "+").replace(/_/g, "/");
       const bin = atob(b64);
       const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0)).map((b, i) => b ^ KEY[i % KEY.length]);
       return JSON.parse(new TextDecoder().decode(bytes));
     } catch (e) { return null; }
   }
   function revealLink(ev, giverId) {
+    const t = (v) => String(v || "").trim();
+    const eventName = t(ev.name);
     const token = encodeToken({
-      e: ev.name, g: personName(ev, giverId), r: personName(ev, ev.result[giverId]),
-      d: ev.date || "", b: ev.budget || "", m: ev.message || "",
+      e: eventName, g: t(personName(ev, giverId)), r: t(personName(ev, ev.result[giverId])),
+      d: t(ev.date), b: t(ev.budget), m: t(ev.message),
     });
     // Le prénom (visible) sert à personnaliser l'aperçu du lien ; le résultat reste après le #.
-    const q = new URLSearchParams({ pour: personName(ev, giverId) });
-    if (ev.name) q.set("ss", ev.name);
+    const q = new URLSearchParams({ pour: t(personName(ev, giverId)) });
+    if (eventName) q.set("ss", eventName);
     return location.href.split(/[?#]/)[0] + "?" + q.toString().replace(/\+/g, "%20") + "#r/" + token;
   }
   function inviteText(ev, giverId) {
-    return `🎅 Salut ${personName(ev, giverId)} ! Le tirage du Secret Santa « ${ev.name} » a eu lieu. ` +
-      `Découvre à qui tu offres un cadeau (chut, c'est secret !) : ${revealLink(ev, giverId)}`;
+    return `🎅 Salut ${personName(ev, giverId).trim()} ! Le tirage du Secret Santa « ${String(ev.name || "").trim()} » a eu lieu. ` +
+      `Découvre à qui tu offres un cadeau (chut, c'est secret !) 👇`;
   }
 
   // ---------- Routeur ----------
@@ -453,7 +459,8 @@
       case "copy-link": copy(revealLink(ev, el.dataset.id)); break;
       case "send-emails": sendEmails(ev, el); break;
       case "share":
-        navigator.share({ title: "Secret Santa : " + ev.name, text: inviteText(ev, el.dataset.id) }).catch(() => {});
+        // Le lien est passé à part (url) : iOS le reconnaît entier et affiche l'aperçu.
+        navigator.share({ text: inviteText(ev, el.dataset.id), url: revealLink(ev, el.dataset.id) }).catch(() => {});
         break;
       case "delete-event":
         if (confirm(`Supprimer « ${ev.name || "Sans nom"} » ?`)) {
