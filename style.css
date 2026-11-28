@@ -1,0 +1,191 @@
+:root {
+  --bg: #f7f3ee;
+  --card: #ffffff;
+  --text: #2b2320;
+  --muted: #7a6d66;
+  --line: #e6ddd5;
+  --red: #c0392b;
+  --red-dark: #962d22;
+  --green: #1e7a4c;
+  --gold: #d4a017;
+  --shadow: 0 2px 12px rgba(60, 30, 20, 0.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1513;
+    --card: #26201d;
+    --text: #f2ebe6;
+    --muted: #a89a92;
+    --line: #3b322e;
+    --red: #e05545;
+    --red-dark: #c0392b;
+    --green: #3cb878;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+a { color: var(--red); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.2rem; }
+
+.topbar {
+  background: var(--red);
+  padding: 12px 16px;
+}
+.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem; }
+
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; position: relative; z-index: 1; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > .grow { flex: 1 1 180px; }
+.spread { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+.field { margin-bottom: 14px; }
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--red); outline-offset: -1px; }
+textarea { min-height: 70px; resize: vertical; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: inherit; font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+  background: var(--red);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--red-dark); }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.secondary:hover { background: var(--line); }
+.btn.green { background: var(--green); }
+.btn.green:hover { filter: brightness(.9); }
+.btn.big { padding: 14px 26px; font-size: 1.1rem; border-radius: 12px; }
+.btn.icon { padding: 6px 10px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list li:last-child { border-bottom: none; }
+.list .name { font-weight: 600; flex: 1 1 140px; }
+
+.event-link {
+  display: block; text-decoration: none; color: inherit;
+  transition: transform .1s;
+}
+.event-link:hover { transform: translateY(-2px); }
+
+.badge {
+  display: inline-block; font-size: .78rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 99px;
+  background: var(--line); color: var(--muted);
+}
+.badge.done { background: var(--green); color: #fff; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 99px; padding: 4px 6px 4px 12px; margin: 0 6px 6px 0;
+  font-size: .92rem;
+}
+.chip button { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0 4px; }
+
+.alert {
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+  background: #fdecea; color: #8a1f14; border: 1px solid #f5c2bb;
+}
+@media (prefers-color-scheme: dark) {
+  .alert { background: #3a1d19; color: #f5c2bb; border-color: #5c2a23; }
+}
+
+.hero { text-align: center; padding: 30px 10px; }
+.hero .emoji { font-size: 3.5rem; }
+
+/* Révélation */
+.reveal { text-align: center; padding: 30px 20px; }
+.gift {
+  font-size: 6rem; cursor: pointer; user-select: none;
+  display: inline-block; animation: wobble 2.4s ease-in-out infinite;
+  background: none; border: none; padding: 0;
+}
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  10% { transform: rotate(-8deg); } 20% { transform: rotate(8deg); }
+  30% { transform: rotate(-4deg); } 40% { transform: rotate(0); }
+}
+.target {
+  font-size: 2.4rem; font-weight: 800; color: var(--red);
+  margin: 10px 0 18px;
+  animation: pop .5s ease-out;
+}
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.info-line { margin: 4px 0; }
+
+.party-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.party-names .btn { width: 100%; white-space: normal; }
+.party-names .btn.seen { background: var(--line); color: var(--muted); }
+
+#toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(100px);
+  background: var(--text); color: var(--bg);
+  padding: 10px 18px; border-radius: 99px; font-weight: 600;
+  transition: transform .25s; z-index: 10; max-width: calc(100% - 32px);
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Neige discrète */
+.snow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 220px 170px, #fff, transparent),
+    radial-gradient(2px 2px at 280px 40px, #fff, transparent);
+  background-size: 300px 200px;
+  animation: snow 18s linear infinite;
+}
+@media (prefers-color-scheme: light) { .snow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snow, .gift { animation: none; } }
+@keyframes snow { from { background-position: 0 0; } to { background-position: 60px 200px; } }
